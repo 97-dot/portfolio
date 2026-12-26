@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doha Kamal Idris | Power and Control Engineer</title>
+<meta name="description" content="Power and control engineer: converter control, grid integration, real-time simulation and HIL testing. PhD candidate, Technical University of Cluj-Napoca.">
+<style>
+:root{--ink:#2b2f36;--sub:#5b6370;--navy:#1f3a5f;--line:#d9dee6;--soft:#f1f3f6}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff}
+main{max-width:860px;margin:0 auto;padding:40px 20px 60px}
+h1{color:var(--navy);font-size:2rem;margin:0}
+h2{color:var(--navy);font-size:1.25rem;border-bottom:1px solid var(--line);padding-bottom:4px;margin-top:40px}
+h3{font-size:1.05rem;margin:22px 0 4px}
+.lead{color:var(--sub);margin:4px 0 12px}
+.links a{margin-right:16px}
+a{color:var(--navy)}
+.card{border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:14px 0}
+.card p{margin:6px 0}
+.meta{color:var(--sub);font-size:.9rem}
+img{max-width:100%;border:1px solid var(--line);border-radius:6px;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:.92rem;margin-top:8px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left}
+th{background:var(--soft);color:var(--navy)}
+ol li{margin-bottom:6px}
+.tags span{display:inline-block;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:1px 8px;margin:3px 4px 0 0;font-size:.85rem}
+footer{color:var(--sub);font-size:.85rem;margin-top:48px}
+</style>
+</head>
+<body>
+<main>
+<h1>Doha Kamal Idris</h1>
+<p class="lead">Power and control engineer: converter control, grid integration, real-time simulation and HIL testing. PhD candidate in Electrical Engineering, Technical University of Cluj-Napoca (defence expected 2027).</p>
+<p class="links"><a href="https://linkedin.com/in/dohaidris">LinkedIn</a><a href="https://github.com/97-dot">GitHub</a><a href="mailto:eng.doha.kamal@gmail.com">Email</a><a href="Doha_Kamal_Idris_CV.pdf">CV (PDF)</a></p>
+<div class="tags"><span>OPAL-RT (OP5700, RT-LAB, HYPERSIM)</span><span>MATLAB/Simulink/Stateflow</span><span>PLECS</span><span>dSPACE</span><span>pandapower</span><span>Python</span><span>IEC 60909</span><span>BESS / EMS</span><span>Reinforcement learning (PPO)</span></div>
+
+<h2>Selected work</h2>
+<div class="card">
+<h3>HIL fault campaign for a smart-energy digital twin (Horizon Europe DITARTIS, UBITECH, 2026)</h3>
+<p>Simulink model of a grid-connected PV-wind-battery plant on the IEEE 33-bus network (160 kVA three-level NPC inverter, 530 V DC link, 100 kW PV, 30 kW PMSG wind turbine, 100 kWh battery) with a 6-state Stateflow supervisory controller on a 100 ms cycle. A 16-scenario fault and disturbance campaign was run on an OPAL-RT OP5700 through RT-LAB.</p>
+<p>Results: Python-to-RT-LAB control-loop latency cut from 154 ms to 15 ms by vectorising the signal exchange; measurement errors found and corrected with physics-based checks; a physics-based classifier kept fault diagnosis working in HIL after an offline-trained LSTM detector (precision 0.91, recall 0.89) did not transfer to real-time data.</p>
+<p class="meta">Project code belongs to the project consortium and is not public.</p>
+</div>
+<div class="card">
+<h3>SIL-to-HIL validation of learning-based microgrid controllers (PhD, 2026)</h3>
+<p>A dual-mode MATLAB-Python co-simulation framework that tests the same controller first in software and then on a real-time simulator, and a PPO-based multi-objective energy manager for a renewable microgrid with battery storage.</p>
+<p class="meta">Papers: ICATE 2026 (published, <a href="https://doi.org/10.1109/ICATE72085.2026.11804987">doi</a>) and ICATE 2026 (accepted).</p>
+</div>
+<div class="card">
+<h3>Digital twins for PV condition monitoring (PhD, 2025)</h3>
+<p>PV digital twins connecting field sensors and IoT data to MATLAB models for condition monitoring and real-time fault detection, from roadmap to validated system. Three IEEE conference papers.</p>
+</div>
+
+<h2>Open demos (reproducible, Python)</h2>
+<div class="card">
+<h3>Voltage support on the IEEE 33-bus feeder</h3>
+<p>Load flow with pandapower. The base case reproduces the known weakest-bus voltage of 0.913 pu at bus 18. One converter-interfaced source at the weakest bus is not enough, because the feeder has two weak laterals; sources at the ends of both laterals lift every bus above 0.95 pu, and reactive support cuts losses further.</p>
+<table>
+<tr><th>Case</th><th>Min voltage (pu)</th><th>At bus</th><th>Losses (kW)</th></tr>
+<tr><td>Base case</td><td>0.9131</td><td>18</td><td>202.7</td></tr>
+<tr><td>1 DER: 1.0 MW at bus 18</td><td>0.9316</td><td>33</td><td>145.8</td></tr>
+<tr><td>2 DERs: 0.6 MW at buses 18 and 33</td><td>0.9517</td><td>31</td><td>106.6</td></tr>
+<tr><td>2 DERs with reactive support (0.2 / 0.3 Mvar)</td><td>0.9565</td><td>30</td><td>80.2</td></tr>
+</table>
+<img src="img/ieee33_voltage_profile.png" alt="Voltage profile of the IEEE 33-bus feeder for the four cases">
+<img src="img/ieee33_vmin_vs_der.png" alt="Minimum bus voltage versus total DER power for one and two DERs">
+<p class="meta">Simplified steady-state model: each DER is a static generator with fixed P and Q. Code: demos/ieee33_voltage_support.py</p>
+</div>
+<div class="card">
+<h3>PV MPPT: perturb and observe versus incremental conductance</h3>
+<p>Single-diode PV module model with an irradiance ramp (a passing cloud), a step change and 1 % current-sensor noise. In this simple model both methods stay within about 2.5 % of the available power, so neither has a clear advantage: a reminder to test claims under the conditions that matter.</p>
+<img src="img/pv_mppt_comparison.png" alt="PV power tracked by two MPPT methods against the available maximum power">
+<p class="meta">Illustrative re-implementation related to the 2024 IEEE EPEi paper. Code: demos/pv_mppt_comparison.py</p>
+</div>
+
+<h2>Publications</h2>
+<ol>
+<li>D. K. M. Idris et al., "A dual-mode MATLAB-Python co-simulation framework for SIL-to-HIL validation of reinforcement learning-based microgrid controllers," accepted for ICATE 2026.</li>
+<li>D. K. M. Idris, R. Birasa, M. Rahman, C. S. Martis, and S. I. Cosman, "PPO-based multi-objective energy management for renewable microgrids with battery energy storage systems," ICATE 2026. <a href="https://doi.org/10.1109/ICATE72085.2026.11804987">doi</a></li>
+<li>D. K. M. Idris, C. S. Martis, R. Birasa, F. Naziri Moghaddam, and R. P. D'Almeida, "From architecture to action: Implementing and validating a digital twin for PV systems using real-time IoT data," FES 2025. <a href="https://doi.org/10.1109/FES65767.2025.11341797">doi</a></li>
+<li>D. K. M. Idris, C. S. Martis, and R. Birasa, "AI-driven digital twin for condition monitoring and real-time fault detection in PV systems," IEEE EEEIC / I&amp;CPS Europe 2025. <a href="https://doi.org/10.1109/EEEIC/ICPSEurope64998.2025.11169068">doi</a></li>
+<li>D. K. M. Idris, C. S. Martis, and R. Birasa, "Developing digital twins for photovoltaic systems: A roadmap for integration and optimization," ICCEP 2025. <a href="https://doi.org/10.1109/ICCEP65222.2025.11143782">doi</a></li>
+<li>D. K. M. Idris, R. Birasa, R. D'Almeida, and C. S. Martis, "Comparative analysis of classical and AI-based MPPT techniques in stand-alone PV systems," IEEE EPEi 2024. <a href="https://doi.org/10.1109/EPEi63510.2024.10758020">doi</a></li>
+<li>D. K. M. Idris et al., "Integration and implementation of stand-alone photovoltaic systems with battery backup: Optimization via tuned PI controller with genetic algorithms," SPEEDAM 2024. <a href="https://doi.org/10.1109/SPEEDAM61530.2024.10609138">doi</a></li>
+<li>R. P. D'Almeida, C. S. Martis, K. B. A. Didavi, and D. K. M. Idris, "Online demagnetization risk detection in SPM motors using provided geometric parameters," FES 2025. <a href="https://doi.org/10.1109/FES65767.2025.11341808">doi</a></li>
+<li>R. Birasa, D. K. M. Idris, and C. S. Martis, "AI-based techniques for condition monitoring and rotor fault detection in permanent magnet synchronous motors: A review," FES 2025. <a href="https://doi.org/10.1109/FES65767.2025.11341827">doi</a></li>
+</ol>
+
+<h2>Experience</h2>
+<p><b>UBITECH Ltd</b>, Athens: Doctoral Research Intern (Erasmus+), Mar to Oct 2026<br>
+<b>Technical University of Cluj-Napoca</b>: PhD Researcher, Department of Electrical Machines and Drives, since Oct 2023<br>
+<b>Hochschule Darmstadt</b>: Research Trainee (HIL testbeds, PLECS and OPAL-RT), Mar to Jul 2023<br>
+<b>Al-Zaiem Al-Azhary University</b>: Teaching Assistant, Digital Systems Design</p>
+
+<footer>Languages: Arabic (native), English (C1), Romanian (B2), French (A2). Last updated December 2026.</footer>
+</main>
+</body>
+</html>
