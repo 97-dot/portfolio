@@ -39,7 +39,7 @@ footer{color:var(--sub);font-size:.85rem;margin-top:48px}
 <div class="card">
 <h3>HIL fault campaign for a smart-energy digital twin (Horizon Europe DITARTIS, UBITECH, 2026)</h3>
 <p>Simulink model of a grid-connected PV-wind-battery plant on the IEEE 33-bus network (160 kVA three-level NPC inverter, 530 V DC link, 100 kW PV, 30 kW PMSG wind turbine, 100 kWh battery) with a 6-state Stateflow supervisory controller on a 100 ms cycle. A 16-scenario fault and disturbance campaign was run on an OPAL-RT OP5700 through RT-LAB.</p>
-<p>Results: Python-to-RT-LAB control-loop latency cut from 154 ms to 15 ms by vectorising the signal exchange; measurement errors found and corrected with physics-based checks; a physics-based classifier kept fault diagnosis working in HIL after an offline-trained LSTM detector (precision 0.91, recall 0.89) did not transfer to real-time data.</p>
+<p>Results: real-time timing of the Python-to-RT-LAB loop measured and diagnosed (about 154 ms against a 100 ms target); measurement errors found with physics-based checks; a reproducibility audit of our own published results, with the corrections presented at the conference; a physics-based classifier kept fault diagnosis working in HIL after an offline-trained LSTM detector (precision 0.91, recall 0.89) did not transfer to real-time data.</p>
 <p class="meta">Project code belongs to the project consortium and is not public.</p>
 </div>
 <div class="card">
